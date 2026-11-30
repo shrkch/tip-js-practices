@@ -1,0 +1,11 @@
+{
+  "name": "tip-practice-12",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test checks/store.test.js",
+    "debug:sql": "node src/debug-sql.js"
+  }
+}
