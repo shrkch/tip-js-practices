@@ -1,0 +1,15 @@
+{
+  "name": "tip-practice-12",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node kr4/src/server.js",
+    "test": "node kr4/examples/run-tests.js",
+    "debug:sql": "node kr4/examples/query-demo.js",
+    "table:postgres": "node kr4/examples/query-demo.js --high-priority",
+    "demo:postgres": "node kr4/examples/query-demo.js",
+    "test:postgres": "node kr4/examples/run-tests.js"
+  }
+}

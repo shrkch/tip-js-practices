@@ -1,0 +1,10 @@
+{
+  "name": "tip-practice-13",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "demo:rollback": "node examples/transaction.js",
+    "test": "npm run test:integration",
+    "test:integration": "node --test --test-reporter=spec tests/postgres.test.js"
+  }
+}

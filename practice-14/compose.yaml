@@ -1,0 +1,42 @@
+name: tip-kr5
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: kr5
+      POSTGRES_PASSWORD: ${KR5_DB_PASSWORD:-kr5-local-demo}
+      POSTGRES_DB: kr5
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../practice-11/sql/01_schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ../practice-11/sql/02_seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+      - ../practice-13/sql/01_task_audit.sql:/docker-entrypoint-initdb.d/03_audit.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "kr5", "-d", "kr5"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build:
+      context: ..
+      dockerfile: practice-14/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      API_HOST: 0.0.0.0
+      PGHOST: db
+      PGDATABASE: kr5
+      PGUSER: kr5
+      PGPASSWORD: ${KR5_DB_PASSWORD:-kr5-local-demo}
+    ports:
+      - "127.0.0.1:${KR5_API_PORT:-5505}:5505"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5505/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+volumes:
+  pgdata:

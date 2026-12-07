@@ -1,0 +1,12 @@
+{
+  "name": "tip-practice-10",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node ../practice-12/kr4/examples/run-tests.js --practice10"
+  },
+  "dependencies": { "express": "5.1.0" }
+}
